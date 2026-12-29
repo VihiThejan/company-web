@@ -59,7 +59,7 @@ export default function RootLayout({ children }) {
         {/* Google AdSense: lets Google check the site and show ads */}
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-[REDACTED-PAN]"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2325580638071584"
           crossOrigin="anonymous"
         />
       </head>
