@@ -56,6 +56,12 @@ export default function RootLayout({ children }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        {/* Google AdSense: lets Google check the site and show ads */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-[REDACTED-PAN]"
+          crossOrigin="anonymous"
+        />
       </head>
       <body style={{ margin: 0 }} suppressHydrationWarning={true}>
         {/* Company details for Google (structured data) */}
