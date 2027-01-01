@@ -16,9 +16,9 @@ import TeamCard from '@/components/common/TeamCard';
 import HowWeWork from '@/components/other/aboutUi/HowWeWork';
 import MissionVisionSection from '@/components/other/aboutUi/MissionVisionSection';
 import TeamExperts from '@/components/other/aboutUi/TeamExperts';
-import ClientTestimonials from '@/components/other/homeUi/ClientTestimonials';
 import IndustriesWeServe from '@/components/other/industriesUi/IndustriesWeServe';
 import OurExpertise from '@/components/other/industriesUi/OurExpertise';
+import DemoGallery from '@/components/other/homeUi/DemoGallery';
 import IndustryCTA from '@/components/common/IndustryCTA';
 
 export default function Industries() {
@@ -142,8 +142,9 @@ export default function Industries() {
       <Box sx={{ width: '100%' }}>
         <OurExpertise />
       </Box>
-      <Box sx={{ width: '100%' }}>
-        <ClientTestimonials />
+
+      <Box sx={{ mx: { xs: 2, md: 4, lg: 8 }, mt: { xs: 6, md: 10 } }}>
+        <DemoGallery />
       </Box>
 
       <Box sx={{ width: '100%', px: { xs: 3 }, pb: 4 }}>

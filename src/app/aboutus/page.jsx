@@ -16,7 +16,6 @@ import TeamCard from '@/components/common/TeamCard';
 import HowWeWork from '@/components/other/aboutUi/HowWeWork';
 import MissionVisionSection from '@/components/other/aboutUi/MissionVisionSection';
 import TeamExperts from '@/components/other/aboutUi/TeamExperts';
-import ClientTestimonials from '@/components/other/homeUi/ClientTestimonials';
 
 export default function AboutUs() {
   return (
@@ -136,9 +135,6 @@ export default function AboutUs() {
       </Box>
       <Box sx={{ width: '100%' }}>
         <TeamExperts />
-      </Box>
-      <Box sx={{ width: '100%' }}>
-        <ClientTestimonials />
       </Box>
 
       <Box sx={{ width: '100%', px: { xs: 3 } }}>

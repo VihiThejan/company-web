@@ -33,11 +33,15 @@ import PolicyIcon from '@mui/icons-material/Policy';
 import CloudIcon from '@mui/icons-material/Cloud';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import IndustryCTA from '@/components/common/IndustryCTA';
+import ScreenFrame from '@/components/common/ScreenFrame';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { demoFor } from '@/lib/showcase';
 
 
 export default function IndustryDetailPage() {
     const { slug } = useParams();
     const industry = industriesData.find((i) => i.slug === slug);
+    const demo = demoFor(slug);
     const cusTheme = useTheme();
     const isMobile = useMediaQuery(cusTheme.breakpoints.down('sm'));
     const router = useRouter();
@@ -152,25 +156,69 @@ export default function IndustryDetailPage() {
                 </Typography>
             </Box>
 
-            {/* Industry Image */}
+            {/* Live demo for this industry, or the industry image */}
             <Box sx={{ px: { xs: 3, md: 10 }, mb: 8 }}>
                 <motion.div
                     initial={{ y: 30 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
-                    <Box
-                        component="img"
-                        src={industry.image}
-                        alt={industry.title}
-                        sx={{
-                            width: '100%',
-                            height: { xs: 240, md: 420 },
-                            objectFit: 'cover',
-                            borderRadius: 4,
-                            boxShadow: 'none',
-                        }}
-                    />
+                    {demo ? (
+                        <Box sx={{ maxWidth: 980, mx: 'auto', textAlign: 'center' }}>
+                            <Box
+                                component="a"
+                                href={demo.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open the ${demo.business} demo website in a new tab`}
+                                sx={{ display: 'block', transition: 'transform 0.4s ease', '&:hover': { transform: 'translateY(-4px)' } }}
+                            >
+                                <ScreenFrame
+                                    src={demo.image}
+                                    alt={`${demo.business} demo website for ${demo.sector.toLowerCase()}`}
+                                    ratio="3 / 2"
+                                    loading="eager"
+                                />
+                            </Box>
+                            <Typography sx={{ mt: 3, fontSize: '1rem', fontWeight: 500, color: '#555' }}>
+                                {demo.blurb} A working demo we built for a made-up business, {demo.business}.
+                            </Typography>
+                            <Button
+                                component="a"
+                                href={demo.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                endIcon={<ArrowOutwardIcon />}
+                                sx={{
+                                    mt: 2.5,
+                                    px: 3.5,
+                                    py: 1.2,
+                                    borderRadius: '999px',
+                                    bgcolor: '#000',
+                                    color: '#fff',
+                                    fontSize: '1rem',
+                                    fontWeight: 600,
+                                    textTransform: 'none',
+                                    '&:hover': { bgcolor: '#262626' },
+                                }}
+                            >
+                                Try the live demo
+                            </Button>
+                        </Box>
+                    ) : (
+                        <Box
+                            component="img"
+                            src={industry.image}
+                            alt={industry.title}
+                            sx={{
+                                width: '100%',
+                                height: { xs: 240, md: 420 },
+                                objectFit: 'cover',
+                                borderRadius: 4,
+                                boxShadow: 'none',
+                            }}
+                        />
+                    )}
                 </motion.div>
             </Box>
 

@@ -5,10 +5,13 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Box, Typography, Grid } from '@mui/material';
 import Link from 'next/link';
 import CallIcon from '@mui/icons-material/Call';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { SHOWCASE_URL } from '@/lib/showcase';
 import GridCard from '../other/homeUi/GridCard';
 import Intro from '../other/homeUi/Intro';
-import ExpertiseCarousel from '../other/homeUi/ExpertiseCarousel';
-import ClientTestimonials from '../other/homeUi/ClientTestimonials';
+import ServiceArt from '../other/homeUi/ServiceArt';
+import ProductsSection from '../other/homeUi/ProductsSection';
+import DemoGallery from '../other/homeUi/DemoGallery';
 import CallToActionCards from '../other/homeUi/CallToActionCards';
 import MomentumSection from '../other/homeUi/MomentumSection';
 import { brand, fonts } from '@/theme/theme';
@@ -173,6 +176,21 @@ const HomePage = () => {
               >
                 See our work
               </Box>
+              <Box
+                component="a"
+                href={SHOWCASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  ...pillButton,
+                  border: `1px solid ${brand.lineDark}`,
+                  color: brand.paper,
+                  '&:hover': { borderColor: brand.paper },
+                }}
+              >
+                Try our live demos
+                <ArrowOutwardIcon sx={{ fontSize: 18 }} />
+              </Box>
             </Box>
           </motion.div>
         </Box>
@@ -191,8 +209,8 @@ const HomePage = () => {
           <Grid size={{ xs: 12, md: 12 }}>
             <GridCard
               title="Technology"
-
-              bgImage="/images/home-img/home-tech.webp"
+              subtitle="Custom software, web and mobile apps, cloud and DevOps, like UniHub, Code Recap and Pinthera."
+              art={<ServiceArt kind="technology" />}
               LinkTo="/technology"
             />
 
@@ -200,56 +218,30 @@ const HomePage = () => {
           <Grid size={{ xs: 12, md: 6 }}>
             <GridCard
               title="Marketing"
-
-              bgImage="/images/home-img/home-marketing.webp"
+              subtitle="Data, dashboards and AI that turn numbers into stories people share."
+              art={<ServiceArt kind="marketing" />}
               LinkTo="/marketing"
             />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
             <GridCard
               title="Design"
-
-              bgImage="/images/home-img/home-design.webp"
+              subtitle="UI and UX design for sites and apps people enjoy using."
+              art={<ServiceArt kind="design" />}
               LinkTo="/design"
             />
           </Grid>
         </Grid>
       </Box>
 
+      {/* Our own products, with real screenshots */}
       <Box sx={{ flexGrow: 1, mx: { xs: 2, md: 4, lg: 8 } }}>
-        <Grid container spacing={4} alignItems="center">
-          <Grid size={{ xs: 12, md: 12 }}>
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                mb: 2,
-                fontSize: { xs: '2.2rem', md: '3rem' },
-              }}
-            >
-              Areas of expertise
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{
-                mb: { xs: 2, md: 3 },
-                maxWidth: '52ch',
-                color: brand.steel,
-                fontSize: { xs: '1.05rem', md: '1.15rem' },
-              }}
-            >
-              We provide customized digital solutions to help you capture
-              opportunities in a variety of industries.
-            </Typography>
-          </Grid>
-          <Grid size={{ xs: 12, md: 12 }} sx={{ borderRadius: 5 }}>
-            <ExpertiseCarousel />
-          </Grid>
-        </Grid>
+        <ProductsSection />
       </Box>
 
+      {/* Twelve live demo sites, one per industry */}
       <Box sx={{ flexGrow: 1, mx: { xs: 2, md: 4, lg: 8 } }}>
-        <ClientTestimonials />
+        <DemoGallery />
       </Box>
 
       <Box sx={{ flexGrow: 1, mx: { xs: 2, md: 4, lg: 8 } }}>

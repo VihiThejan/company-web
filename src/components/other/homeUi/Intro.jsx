@@ -4,48 +4,70 @@ import { useInView, useReducedMotion } from 'framer-motion';
 import { Box, Button, Grid, Typography, useMediaQuery } from '@mui/material';
 
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
-import WorkIcon from '@mui/icons-material/Work';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import AppsIcon from '@mui/icons-material/Apps';
+import LanguageIcon from '@mui/icons-material/Language';
 import theme, { brand, fonts } from '@/theme/theme';
 import Link from 'next/link';
+import { COMPANY_FACTS } from '@/lib/showcase';
 
 const stats = [
-  {
-    icon: <WorkIcon sx={{ fontSize: 32, color: brand.ink }} />,
-    value: 50,
-    label: 'We deliver great work always',
-  },
-  {
-    icon: (
-      <WorkspacePremiumIcon
-        sx={{ fontSize: 28, color: brand.ink }}
-      />
-    ),
-    value: 2,
-    label: 'Experience you can count on',
-  },
-  {
-    icon: (
-      <EmojiEventsIcon
-        sx={{ fontSize: 28, color: brand.ink }}
-      />
-    ),
-    value: 32,
-    label: 'Revenue Increase',
-  },
-  {
-    icon: (
-      <PeopleAltIcon sx={{ fontSize: 32, color: brand.ink }} />
-    ),
-    value: 50,
-    label: 'We have happy Clients worldwide',
-  },
+  { icon: <CalendarMonthIcon sx={{ fontSize: 28, color: brand.ink }} />, fact: COMPANY_FACTS[0] },
+  { icon: <PeopleAltIcon sx={{ fontSize: 32, color: brand.ink }} />, fact: COMPANY_FACTS[1] },
+  { icon: <AppsIcon sx={{ fontSize: 30, color: brand.ink }} />, fact: COMPANY_FACTS[2] },
+  { icon: <LanguageIcon sx={{ fontSize: 30, color: brand.ink }} />, fact: COMPANY_FACTS[3] },
 ];
 
-const AnimatedNumber = ({ targetValue }) => {
+// Three columns of our demo sites drifting past, as the "who we are" picture.
+const wallColumns = [
+  ['tourism', 'clinic', 'shop', 'fitness'],
+  ['restaurant', 'education', 'finance', 'auto'],
+  ['salon', 'government', 'realestate', 'construction'],
+];
+
+const ScreenWall = () => (
+  <Box
+    aria-hidden="true"
+    sx={{
+      position: 'absolute',
+      inset: 0,
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+      gap: { xs: 1.2, md: 2 },
+      px: { xs: 1.2, md: 2 },
+      background: brand.ink,
+      transform: 'rotate(-6deg) scale(1.25)',
+      '@keyframes wallUp': { from: { transform: 'translateY(0)' }, to: { transform: 'translateY(-50%)' } },
+      '@keyframes wallDown': { from: { transform: 'translateY(-50%)' }, to: { transform: 'translateY(0)' } },
+      '& .wall-col': { display: 'flex', flexDirection: 'column' },
+      '& .wall-col:nth-of-type(odd)': { animation: 'wallUp 38s linear infinite' },
+      '& .wall-col:nth-of-type(even)': { animation: 'wallDown 44s linear infinite' },
+      '@media (prefers-reduced-motion: reduce)': { '& .wall-col': { animation: 'none !important' } },
+    }}
+  >
+    {wallColumns.map((col, i) => (
+      <Box className="wall-col" key={i}>
+        {[...col, ...col].map((slug, j) => (
+          <Box
+            key={`${slug}-${j}`}
+            component="img"
+            src={`/images/demos/${slug}.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={1200}
+            height={800}
+            sx={{ display: 'block', width: '100%', height: 'auto', mb: { xs: 1.2, md: 2 }, borderRadius: { xs: '8px', md: '12px' } }}
+          />
+        ))}
+      </Box>
+    ))}
+  </Box>
+);
+
+const AnimatedNumber = ({ targetValue, suffix = '' }) => {
   // Start at the real value so the page HTML (what search engines and
-  // no-JavaScript visitors see) shows "50+", not "0+". The count-up runs
+  // no-JavaScript visitors see) shows the real figure, not "0". The count-up runs
   // once, when the number scrolls into view.
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -53,7 +75,7 @@ const AnimatedNumber = ({ targetValue }) => {
   const [count, setCount] = useState(targetValue);
 
   useEffect(() => {
-    if (!inView || reduceMotion) return undefined;
+    if (!inView || reduceMotion || targetValue >= 1000) return undefined;
     let start = 0;
     const duration = 1500; // total time (ms)
     const incrementTime = 20; // frame time
@@ -86,7 +108,8 @@ const AnimatedNumber = ({ targetValue }) => {
         color: brand.ink,
       }}
     >
-      {count}+
+      {count}
+      {suffix}
     </Typography>
   );
 };
@@ -126,8 +149,9 @@ const Intro = () => {
           maxWidth: '52ch',
         }}
       >
-        We are a dynamic team of innovators, storytellers, and visionaries
-        dedicated to transforming ideas into extraordinary experiences.
+        A team of five in Sri Lanka, building custom software, web and mobile
+        apps and cloud systems since 2023. We build it, put it live and stay
+        to support it.
       </Typography>
 
       <Box sx={{ flexGrow: 1 }}>
@@ -136,23 +160,15 @@ const Intro = () => {
             <Box
               className="hover-image-container"
               sx={{
+                position: 'relative',
                 width: '100%',
-                height: { xs: 220, md: '450px' },
+                height: { xs: 260, md: '450px' },
                 borderRadius: '20px',
                 overflow: 'hidden',
+                bgcolor: brand.ink,
               }}
             >
-              <img
-                className="hover-image"
-                src="/images/home-img/home-about.webp"
-                alt="About Us"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  borderRadius: '16px',
-                }}
-              />
+              <ScreenWall />
             </Box>
           </Grid>
 
@@ -178,9 +194,9 @@ const Intro = () => {
                   >
                     {stat.icon}
                     <Box>
-                      <AnimatedNumber targetValue={stat.value} />
-                      <Typography variant="body1" sx={{ color: brand.steel }}>
-                        {stat.label}
+                      <AnimatedNumber targetValue={Number(stat.fact.value)} />
+                      <Typography variant="body1" sx={{ color: brand.steel, fontSize: '1.05rem', fontWeight: 600 }}>
+                        {stat.fact.label}
                       </Typography>
                     </Box>
                   </Box>

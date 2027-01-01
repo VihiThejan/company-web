@@ -21,6 +21,7 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import { usePathname } from 'next/navigation';
 import { brand } from '@/theme/theme';
 import BrandLogo from '@/components/common/BrandLogo';
+import { SHOWCASE_URL } from '@/lib/showcase';
 
 // Phones and small tablets get the compact bar with a menu button; wider
 // screens get the full link bar. Both are in the server-rendered HTML (so
@@ -99,6 +100,7 @@ const Header = (props) => {
     { name: 'Careers', href: '/careers' },
     { name: 'Industries', href: '/industries' },
     { name: 'QA Services', href: '/qa-services' },
+    { name: 'Demos', href: SHOWCASE_URL },
   ];
 
   // Smooth expand animation (box size only matches content height)

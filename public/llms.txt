@@ -21,6 +21,17 @@ Contact: info@vihiitsolutions.com · +94 72 444 4082 · 239/9, Uduwana Temple Ro
 
 - [Portfolio](https://vihiitsolutions.com/portfolio): projects including insurance data automation, the UniHub e-learning platform, an AI-driven bicycle tourism system, a data centre inventory system, mobile apps and websites
 
+## Our products
+
+- [UniHub](https://unihub.lk/): learning and marketplace platform for Sri Lankan undergraduates (kuppi sessions, student marketplace, boarding), in English, Sinhala and Tamil. Live.
+- [Code Recap 2026](https://wrapped.vihiitsolutions.com/): a GitHub year in review that turns a developer's year into story cards and a short video. Live.
+- [Pinthera](https://pinthera.vihiitsolutions.com/): a private, encrypted good-deeds diary inspired by the Buddhist pinpotha, in Sinhala, English and Tamil. Website live, app coming soon.
+- AdaptCRM (in development), LaunchKit (in development) and Vihi Monitor (in-house monitoring tool).
+
+## Live demo websites
+
+- [Demo showcase](https://showcase.vihiitsolutions.com/): twelve working demo websites, one per industry, for made-up businesses: tourism, restaurants, property, clinics, online shops, salons, construction, education, garages, fitness, finance and government.
+
 ## Company
 
 - [About us](https://vihiitsolutions.com/aboutus)

@@ -12,6 +12,7 @@ import XIcon from "@mui/icons-material/X";
 import { brand } from "@/theme/theme";
 import BrandLogo from "@/components/common/BrandLogo";
 import { SOCIAL_PROFILES } from "@/lib/seo";
+import { SHOWCASE_URL } from "@/lib/showcase";
 
 const SOCIAL_ICONS = {
   Facebook: <FacebookIcon fontSize="small" />,
@@ -43,6 +44,10 @@ const footerSections = [
     title: "Resources",
     links: [
       { name: "Contact Us", href: "/contactus" },
+      { name: "Live demos", href: SHOWCASE_URL },
+      { name: "UniHub", href: "https://unihub.lk/" },
+      { name: "Code Recap 2026", href: "https://wrapped.vihiitsolutions.com/" },
+      { name: "Pinthera", href: "https://pinthera.vihiitsolutions.com/" },
     ],
   },
   {

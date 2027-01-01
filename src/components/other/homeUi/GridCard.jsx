@@ -5,7 +5,7 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { Box, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 
-const GridCard = ({ title, bgImage, LinkTo }) => {
+const GridCard = ({ title, subtitle, bgImage, art, LinkTo }) => {
   const router = useRouter();
   const handleNavigate = () => {
     if (LinkTo) router.push(LinkTo);
@@ -40,8 +40,9 @@ const GridCard = ({ title, bgImage, LinkTo }) => {
         }
       }}
     >
-      {/* Background Image with Hover Effect */}
-      {bgImage && (
+      {/* Artwork made from our own screens, or a background image */}
+      {art}
+      {!art && bgImage && (
         <Box
           component="img"
           src={bgImage}
@@ -64,7 +65,9 @@ const GridCard = ({ title, bgImage, LinkTo }) => {
         sx={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%)',
+          background: subtitle
+            ? 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.85) 100%)'
+            : 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%)',
           zIndex: 1,
           pointerEvents: 'none',
         }}
@@ -91,6 +94,7 @@ const GridCard = ({ title, bgImage, LinkTo }) => {
         >
           {title}
         </Typography>
+
         <Box
           aria-hidden="true"
           sx={{
@@ -107,6 +111,24 @@ const GridCard = ({ title, bgImage, LinkTo }) => {
           <ArrowOutwardIcon />
         </Box>
       </Box>
+
+      {subtitle && (
+        <Typography
+          component="p"
+          sx={{
+            position: 'relative',
+            zIndex: 2,
+            maxWidth: '34ch',
+            fontSize: { xs: '0.98rem', md: '1.05rem' },
+            fontWeight: 500,
+            lineHeight: 1.5,
+            color: brand.paper,
+            textShadow: '0 1px 12px rgba(0,0,0,0.6)',
+          }}
+        >
+          {subtitle}
+        </Typography>
+      )}
 
       {/* Optional: Overlay for effect - Removed as we have a better one above */}
       {/* <Box
