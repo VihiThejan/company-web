@@ -203,11 +203,12 @@ const About = () => {
       {steps.map(([d, t, s], i) => {
         const x = 110 + i * 315;
         const up = i % 2 === 0;
+        const last = i === steps.length - 1;
         return (
           <g key={t}>
             <circle cx={x} cy={250} r={i === steps.length - 1 ? 14 : 10} fill={i === steps.length - 1 ? C.ok : C.white} className={i === steps.length - 1 ? 'pb-pulse' : undefined} />
             <line x1={x} y1={up ? 236 : 264} x2={x} y2={up ? 180 : 320} stroke={C.mute} />
-            <g transform={`translate(${x - 20} ${up ? 70 : 330})`}>
+            <g transform={`translate(${last ? x + 20 : x - 20} ${up ? 70 : 330})`} textAnchor={last ? 'end' : 'start'}>
               {d && <text x={0} y={22} fill={C.soft} fontSize="15" fontFamily={MONO}>{d}</text>}
               <text x={0} y={60} fill={C.white} fontSize="26" fontWeight="800" fontFamily={SANS}>{t}</text>
               <text x={0} y={88} fill={C.soft} fontSize="15" fontFamily={SANS}>{s}</text>
