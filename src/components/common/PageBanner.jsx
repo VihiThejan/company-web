@@ -198,10 +198,10 @@ const About = () => {
   return (
     <>
       <Grid />
-      <line x1={100} y1={250} x2={1500} y2={250} stroke={C.line} strokeWidth="3" />
-      <line x1={100} y1={250} x2={1500} y2={250} stroke={C.white} strokeWidth="3" className="pb-draw-x" />
+      <line x1={80} y1={250} x2={1400} y2={250} stroke={C.line} strokeWidth="3" />
+      <line x1={80} y1={250} x2={1400} y2={250} stroke={C.white} strokeWidth="3" className="pb-draw-x" />
       {steps.map(([d, t, s], i) => {
-        const x = 130 + i * 335;
+        const x = 110 + i * 315;
         const up = i % 2 === 0;
         return (
           <g key={t}>
