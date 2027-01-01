@@ -40,8 +40,8 @@ export default function AboutUs() {
           width: '100%',
           maxWidth: 1200,
           height: {
-            xs: '40vh',
-            sm: '20vh',
+            xs: 'auto',
+            sm: 'auto',
             md: '30vh',
             mdl: '40vh',
             lg: '20vh',
@@ -50,6 +50,7 @@ export default function AboutUs() {
           },
           px: { xs: 2, sm: 4, md: 6, lg: 8 },
           pt: { xs: 15, sm: 10, md: 12 },
+          pb: { xs: 4, sm: 4, md: 0 },
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',

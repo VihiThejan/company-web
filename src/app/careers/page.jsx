@@ -40,7 +40,7 @@ export default function Careers() {
           width: '100%',
           maxWidth: 1200,
           height: {
-            xs: '45vh',
+            xs: 'auto',
             sm: '60vh',
             md: '100vh',
             lg: '70vh',
@@ -53,6 +53,7 @@ export default function Careers() {
           mx: 'auto',
           px: { xs: 2, sm: 4, md: 6, lg: 8 },
           pt: { xs: 8, sm: 10, md: 12 },
+          pb: { xs: 4, sm: 4, md: 0 },
           textAlign: 'center',
         }}
       >
