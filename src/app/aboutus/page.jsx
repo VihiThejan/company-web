@@ -16,7 +16,7 @@ import TeamCard from '@/components/common/TeamCard';
 import HowWeWork from '@/components/other/aboutUi/HowWeWork';
 import MissionVisionSection from '@/components/other/aboutUi/MissionVisionSection';
 import TeamExperts from '@/components/other/aboutUi/TeamExperts';
-import ScreenMarquee from '@/components/common/ScreenMarquee';
+import PageBanner from '@/components/common/PageBanner';
 
 export default function AboutUs() {
   return (
@@ -116,7 +116,7 @@ export default function AboutUs() {
           overflow: 'hidden',
         }}
       >
-        <ScreenMarquee />
+        <PageBanner kind="about" />
       </Box>
       <Box sx={{ width: '100%' }}>
         <HowWeWork />

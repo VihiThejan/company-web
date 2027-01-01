@@ -8,7 +8,7 @@ import CallToActionCards from '@/components/other/homeUi/CallToActionCards';
 import TeamCard from '@/components/common/TeamCard';
 import MarketingServices from '@/components/other/marketingUi/MarketingServices';
 import { motion } from 'framer-motion';
-import ScreenMarquee from '@/components/common/ScreenMarquee';
+import PageBanner from '@/components/common/PageBanner';
 
 export default function Marketing() {
   return (
@@ -104,7 +104,7 @@ export default function Marketing() {
           overflow: 'hidden',
         }}
       >
-        <ScreenMarquee top={['recap', 'shop', 'restaurant', 'fitness', 'unihub']} bottom={['finance', 'salon', 'tourism', 'pinthera', 'education']} />
+        <PageBanner kind="marketing" />
       </Box>
 
       {/* Wave Divider */}

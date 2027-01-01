@@ -13,7 +13,7 @@ import Growth from '@/components/other/technologyUi/Growth';
 import { Grid } from '@mui/material';
 import ExpertiseCarousel from '@/components/other/homeUi/ExpertiseCarousel';
 import TeamCard from '@/components/common/TeamCard';
-import ScreenMarquee from '@/components/common/ScreenMarquee';
+import PageBanner from '@/components/common/PageBanner';
 
 export default function Technologies() {
   const handleScrollToJobs = () => {
@@ -120,7 +120,7 @@ export default function Technologies() {
           overflow: 'hidden',
         }}
       >
-        <ScreenMarquee top={['unihub', 'recap', 'pinthera', 'clinic', 'finance']} bottom={['construction', 'realestate', 'education', 'government', 'auto']} />
+        <PageBanner kind="technology" />
       </Box>
       <Box className="hover-section" sx={{ pt: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 4 } }}>
         <TechnologyServices />

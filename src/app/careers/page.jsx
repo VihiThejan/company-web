@@ -9,7 +9,7 @@ import HiringProcess from '@/components/other/careerUi/HiringProcess';
 import Vacancies from '@/components/other/careerUi/Vacancies';
 import CareerBenefits from '@/components/other/careerUi/CareerBenefits';
 import InternshipSection from '@/components/other/careerUi/InternshipSection';
-import ScreenMarquee from '@/components/common/ScreenMarquee';
+import PageBanner from '@/components/common/PageBanner';
 
 export default function Careers() {
   const handleScrollToJobs = () => {
@@ -131,7 +131,7 @@ export default function Careers() {
           overflow: 'hidden',
         }}
       >
-        <ScreenMarquee top={['unihub', 'pinthera', 'recap', 'education', 'tourism']} bottom={['clinic', 'shop', 'finance', 'salon', 'construction']} />
+        <PageBanner kind="careers" />
       </Box>
 
       {/* Subsections */}
