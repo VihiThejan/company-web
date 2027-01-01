@@ -19,9 +19,9 @@ const layouts = {
     { src: '/images/products/code-recap-card-month.webp', alt: 'Code Recap story card showing the busiest month', left: '52%', top: '22%', width: '34%', rotate: 6, phone: true },
   ],
   design: [
-    { src: '/images/demos/salon.webp', alt: 'Salon demo website', left: '8%', top: '38%', width: '50%', rotate: -7 },
-    { src: '/images/demos/restaurant.webp', alt: 'Restaurant demo website', left: '46%', top: '42%', width: '50%', rotate: 6 },
-    { src: '/images/demos/tourism.webp', alt: 'Tourism demo website', left: '24%', top: '26%', width: '54%', rotate: 0 },
+    { src: '/images/demos/salon.webp', alt: 'Salon demo website', left: '8%', top: '27%', width: '50%', rotate: -7 },
+    { src: '/images/demos/restaurant.webp', alt: 'Restaurant demo website', left: '46%', top: '30%', width: '50%', rotate: 6 },
+    { src: '/images/demos/tourism.webp', alt: 'Tourism demo website', left: '24%', top: '17%', width: '54%', rotate: 0 },
   ],
 };
 
