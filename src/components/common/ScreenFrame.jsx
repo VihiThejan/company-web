@@ -45,6 +45,7 @@ export default function ScreenFrame({
         alt={alt}
         loading={loading}
         decoding="async"
+        {...sizeFromRatio(ratio)}
         sx={{
           display: 'block',
           width: '100%',
@@ -56,4 +57,13 @@ export default function ScreenFrame({
       />
     </Box>
   );
+}
+
+// Width and height attributes from a CSS ratio like "3 / 2", so browsers
+// (and Lighthouse) know the image's shape before it loads.
+function sizeFromRatio(ratio) {
+  const [w, h] = String(ratio).split('/').map((n) => parseFloat(n));
+  if (!w || !h) return {};
+  const scale = w < 100 ? 400 : 1;
+  return { width: Math.round(w * scale), height: Math.round(h * scale) };
 }

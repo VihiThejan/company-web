@@ -1,4 +1,4 @@
-import { Box, Typography, Button, Grid } from '@mui/material';
+import { Box, Typography, Grid } from '@mui/material';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
@@ -102,10 +102,13 @@ const Card = ({
             zIndex: 2,
           }}
         >
-          <Button
-            tabIndex={-1}
+          {/* Decorative arrow: the whole card is the link, so screen readers
+              skip this and read the card's own text instead. */}
+          <Box
+            component="span"
+            aria-hidden="true"
             sx={{
-              minWidth: 10,
+              display: 'inline-flex',
               p: 1.2,
               borderRadius: '50%',
               background: color,
@@ -116,7 +119,7 @@ const Card = ({
             }}
           >
             <ArrowOutwardIcon />
-          </Button>
+          </Box>
         </motion.div>
       </MotionBox>
     </Link>

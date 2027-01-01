@@ -4,9 +4,9 @@
 export const SITE_URL = 'https://vihiitsolutions.com';
 export const SITE_NAME = 'VIHI IT Solutions';
 
-export const DEFAULT_TITLE = 'VIHI IT Solutions – Software & IT Services in Sri Lanka';
+export const DEFAULT_TITLE = 'Software Company in Sri Lanka | VIHI IT Solutions';
 export const DEFAULT_DESCRIPTION =
-  'VIHI IT Solutions builds custom software, web and mobile apps, cloud systems and digital marketing for businesses in Sri Lanka and beyond.';
+  'VIHI IT Solutions is a software company in Sri Lanka building custom software, websites, mobile apps, cloud systems and digital marketing for businesses.';
 
 // Image shown when a page is shared on LinkedIn, WhatsApp, Facebook, X, etc.
 // (src/app/opengraph-image.png).
@@ -22,14 +22,15 @@ const SHARE_IMAGE = {
  * plus matching link-preview (Open Graph / Twitter) tags.
  *
  * The site name is added to the title, e.g. "Careers" -> "Careers | VIHI IT
- * Solutions", unless the title is already long enough that Google would cut
- * it off.
+ * Solutions", unless that would make it longer than the ~60 characters Google
+ * shows in results.
  */
 export function pageMetadata({ title, description, path }) {
+  description = clampDescription(description);
   let fullTitle = DEFAULT_TITLE;
   if (title) {
     const withBrand = `${title} | ${SITE_NAME}`;
-    fullTitle = withBrand.length <= 65 ? withBrand : title;
+    fullTitle = withBrand.length <= 60 ? withBrand : title;
   }
   return {
     title: { absolute: fullTitle },
@@ -130,3 +131,48 @@ export const structuredData = [
     publisher: { '@id': ORG_ID },
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Per-page structured data (JSON-LD). Rendered by <JsonLd /> in a page's
+// layout.js, because most page.jsx files are client components.
+
+/** Breadcrumb trail for Google results, e.g. Home > Portfolio > UniHub. */
+export function breadcrumbSchema(items) {
+  const trail = [{ name: 'Home', path: '/' }, ...items];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === '/' ? '' : item.path}`,
+    })),
+  };
+}
+
+/** A service the company offers, with the parts listed on its page. */
+export function serviceSchema({ name, description, path, serviceType, offers }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}${path}#service`,
+    name,
+    description,
+    serviceType,
+    url: `${SITE_URL}${path}`,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'Country', name: 'Sri Lanka' },
+      { '@type': 'Place', name: 'Worldwide' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name,
+      itemListElement: offers.map((offer) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: offer },
+      })),
+    },
+  };
+}

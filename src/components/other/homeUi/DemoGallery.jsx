@@ -4,6 +4,20 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { brand, fonts } from '@/theme/theme';
 import { DEMOS, SHOWCASE_URL } from '@/lib/showcase';
 
+// Hidden on screen but read by screen readers.
+const visuallyHidden = {
+  border: 0,
+  clip: 'rect(0 0 0 0)',
+  height: '1px',
+  margin: '-1px',
+  overflow: 'hidden',
+  padding: 0,
+  position: 'absolute',
+  whiteSpace: 'nowrap',
+  width: '1px',
+};
+
+
 /**
  * Twelve working demo websites, one per industry, each on its own
  * subdomain. Every business on them is made up.
@@ -101,7 +115,6 @@ export default function DemoGallery({ limit, headingLevel = 'h2' }) {
               href={demo.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${demo.sector} demo: ${demo.business}, opens in a new tab`}
               sx={{
                 display: 'block',
                 height: '100%',
@@ -143,10 +156,11 @@ export default function DemoGallery({ limit, headingLevel = 'h2' }) {
                   >
                     {demo.sector}
                   </Typography>
-                  <ArrowOutwardIcon sx={{ fontSize: 18, color: brand.ink }} />
+                  <ArrowOutwardIcon sx={{ fontSize: 18, color: brand.ink }} aria-hidden="true" />
                 </Box>
                 <Typography sx={{ mt: 0.3, fontSize: '0.85rem', fontWeight: 600, color: brand.steel }}>
                   {demo.business}
+                  <Box component="span" sx={visuallyHidden}> (demo website, opens in a new tab)</Box>
                 </Typography>
                 <Typography sx={{ mt: 1, fontSize: '0.92rem', fontWeight: 400, lineHeight: 1.5, color: brand.steel }}>
                   {demo.blurb}

@@ -1,5 +1,6 @@
 // The Archivo font is self-hosted from /public/fonts (see globals.css), so
 // builds never depend on Google Fonts.
+import Script from 'next/script';
 import './globals.css';
 import './hover-effects.css';
 import Header from '@/components/common/Header';
@@ -14,6 +15,8 @@ import {
   DEFAULT_DESCRIPTION,
   structuredData,
 } from '@/lib/seo';
+
+const ADSENSE_CLIENT = 'ca-pub-2325580638071584';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,6 +41,11 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  // Lets Google AdSense confirm the site belongs to this account, even
+  // though the AdSense script itself now loads after the page.
+  other: {
+    'google-adsense-account': ADSENSE_CLIENT,
+  },
 };
 
 export const viewport = {
@@ -54,12 +62,6 @@ export default function RootLayout({ children }) {
           href="/fonts/archivo/archivo-latin-wdth.woff2"
           as="font"
           type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        {/* Google AdSense: lets Google check the site and show ads */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2325580638071584"
           crossOrigin="anonymous"
         />
       </head>
@@ -94,6 +96,14 @@ export default function RootLayout({ children }) {
             <Footer />
           </Box>
         </MuiThemeProvider>
+        {/* Google AdSense loads once the page is idle, so it no longer slows
+            down the first view (it was ~200 KB of script on every page). */}
+        <Script
+          id="adsense"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   );

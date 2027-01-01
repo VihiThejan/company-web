@@ -28,5 +28,11 @@ export default function sitemap() {
     ...industriesData.map((industry) => `/industries/${industry.slug}`),
     ...Object.keys(projectData).map((slug) => `/portfolio/${slug}`),
   ];
-  return paths.map((path) => ({ url: `${SITE_URL}${path === '/' ? '' : path}` }));
+  // Pages are rebuilt on every deploy, so the deploy time is their last change.
+  const lastModified = new Date();
+  return paths.map((path) => ({
+    url: `${SITE_URL}${path === '/' ? '' : path}`,
+    lastModified,
+    priority: path === '/' ? 1 : path.split('/').length > 2 ? 0.6 : 0.8,
+  }));
 }

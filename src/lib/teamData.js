@@ -3,7 +3,7 @@
 export const founder = {
   name: 'Vihinsa Bandara',
   role: 'Founder & CEO',
-  image: '/images/career-img/team-members/thejan.webp',
+  image: '/images/career-img/team-members/thejan-800.webp',
   linkedin: 'https://www.linkedin.com/in/vihinsa-thejan-bandara/',
   description: `
     Vihinsa Thejan Bandara is the visionary Founder and Chief Executive Officer of Vihi IT Solutions, a dynamic tech company empowering businesses with innovative digital products and services. With a strong foundation in full-stack software engineering and a passion for driving digital transformation, Thejan leads the company’s mission to build scalable, user-centric technology solutions that fuel growth and efficiency.
@@ -20,25 +20,25 @@ export const leaders = [
  {
     name: 'Nisal Palihena',
     role: 'Digital Strategy and Operations',
-    image: '/images/career-img/team-members/nisal.webp',
+    image: '/images/career-img/team-members/nisal-800.webp',
     linkedin: 'https://www.linkedin.com/in/nisalpalihena/',
   },
   {
     name: 'Dumindu Bandara',
     role: 'Lead Software Engineer',
-    image: '/images/career-img/team-members/dumindu.webp',
+    image: '/images/career-img/team-members/dumindu-800.webp',
     linkedin: 'https://www.linkedin.com/in/dumindulakshanbandara/',
   },
   {
     name: 'Pasan Bhathiya',
     role: 'Machine Learning Engineer',
-    image: '/images/career-img/team-members/pasan.webp',
+    image: '/images/career-img/team-members/pasan-800.webp',
     linkedin: 'https://www.linkedin.com/in/pasan-bhathiya/',
   },
   {
     name: 'Gayan Pathirage',
     role: 'Senior Platform Engineer',
-    image: '/images/career-img/team-members/gayan.webp',
+    image: '/images/career-img/team-members/gayan-800.webp',
     linkedin: 'https://www.linkedin.com/in/gayan98/',
   },
   {
@@ -53,25 +53,25 @@ export const teamMembers = [
   {
     name: 'Nisal Palihena',
     role: 'Digital Strategy and Operations',
-    image: '/images/career-img/team-members/nisal.webp',
+    image: '/images/career-img/team-members/nisal-800.webp',
     linkedin: 'https://www.linkedin.com/in/nisalpalihena/',
   },
   {
     name: 'Dumindu Bandara',
     role: 'Lead Software Engineer',
-    image: '/images/career-img/team-members/dumindu.webp',
+    image: '/images/career-img/team-members/dumindu-800.webp',
     linkedin: 'https://www.linkedin.com/in/dumindulakshanbandara/',
   },
   {
     name: 'Pasan Bhathiya',
     role: 'Machine Learning Engineer',
-    image: '/images/career-img/team-members/pasan.webp',
+    image: '/images/career-img/team-members/pasan-800.webp',
     linkedin: 'https://www.linkedin.com/in/pasan-bhathiya/',
   },
   {
     name: 'Gayan Pathirage',
     role: 'Senior Platform Engineer',
-    image: '/images/career-img/team-members/gayan.webp',
+    image: '/images/career-img/team-members/gayan-800.webp',
     linkedin: 'https://www.linkedin.com/in/gayan98/',
   },
   {

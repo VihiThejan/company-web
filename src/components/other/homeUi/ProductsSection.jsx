@@ -5,6 +5,19 @@ import { brand, fonts } from '@/theme/theme';
 import ScreenFrame from '@/components/common/ScreenFrame';
 import { LIVE_PRODUCTS, UPCOMING_PRODUCTS } from '@/lib/showcase';
 
+// Hidden on screen but read by screen readers.
+const visuallyHidden = {
+  border: 0,
+  clip: 'rect(0 0 0 0)',
+  height: '1px',
+  margin: '-1px',
+  overflow: 'hidden',
+  padding: 0,
+  position: 'absolute',
+  whiteSpace: 'nowrap',
+  width: '1px',
+};
+
 const Pill = ({ children, dark }) => (
   <Box
     component="span"
@@ -81,7 +94,6 @@ export default function ProductsSection() {
             href={product.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${product.name}, opens ${product.host} in a new tab`}
             sx={{
               display: 'flex',
               flexDirection: 'column',
@@ -132,7 +144,8 @@ export default function ProductsSection() {
                 }}
               >
                 {product.host}
-                <ArrowOutwardIcon sx={{ fontSize: 16 }} />
+                <ArrowOutwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+                <Box component="span" sx={visuallyHidden}> (opens in a new tab)</Box>
               </Typography>
             </Box>
           </Box>

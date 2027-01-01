@@ -1,5 +1,8 @@
 export const projectData = {
   'insurance-data-automation': {
+    seoTitle: 'Insurance Data Automation & Risk Assessment System',
+    seoDescription:
+      'A web platform that digitises the whole RAQ and quotation process for insurance, with automated data checks, renewals and real-time MIS reports.',
     title: 'Insurance Data Automation & Risk Assessment Management System',
     industry: 'Insurance & Financial Services',
     image: '/images/portfolio-img/riskassessmentmanagementsystem.webp',
@@ -17,6 +20,7 @@ export const projectData = {
       '1. Online RAQ Management\n• Digital RAQ forms with predefined templates\n• Autosave and progress tracking features\n• Centralized submission and monitoring system\n\n2. Data Validation & Standardization\n• Automated checks to minimize human errors\n• Standardized data formats for consistency\n• Improved reliability of insurance information\n\n3. Quotation & Renewal Management\n• Structured quotation submission and comparison\n• Efficient handling of renewals and endorsements\n• Faster decision-making for insurer selection\n\n4. MIS Reporting & Dashboards\n• Real-time MIS dashboards\n• Exportable reports (Excel, PDF, Power BI)\n• Clear insights into risk exposure and coverage\n\n5. Security & Access Control\n• Role-based user access (Admin, Company, Insurer)\n• Secure authentication and encrypted data storage\n• Confidential handling of sensitive insurance data',
   },
   'uni-hub': {
+    seoTitle: 'UniHub: E-Learning & Student Marketplace',
     title: 'UniHub – University E-Learning & Academic Marketplace Platform',
     industry: 'Education Technology (EdTech)',
     image: '/images/portfolio-img/unihub.webp',
@@ -49,6 +53,9 @@ export const projectData = {
       'We developed an AI-powered navigation platform by integrating Google Maps and OpenStreetMap APIs with intelligent AI clustering models. The system delivers real-time, multilingual voice guidance, optimized cycling routes, safety alerts, and location-based tourism recommendations. Additionally, smart team coordination features enhance group riding experiences while ensuring safety and connectivity.',
   },
   'boc-data-center-inventory': {
+    seoTitle: 'BOC Data Center Inventory System',
+    seoDescription:
+      "A digital LTO tape inventory system for BOC's data centre that replaced handwritten records with one central, searchable system.",
     title: 'BOC Data Center Inventory Management System',
     industry: 'Enterprise Solutions',
     image: '/images/marketing-img/mar-hero.webp',
@@ -64,6 +71,8 @@ export const projectData = {
       'We developed a comprehensive LTO tape inventory management system that provides full lifecycle tracking and centralized control of data center assets.\nKey features include:\nLTO Management: Complete lifecycle tracking of LTO tapes\nTape Inventory Management: Real-time stock monitoring and updates\nLocker Management: Secure storage and location tracking\nTransport Management: Tape movement and logistics tracking\nStaff Management: Role-based access and responsibility tracking\nSystem Management: Configuration and administrative controls\nLog Management: Detailed audit logs for traceability and compliance',
   },
   'network-tower-management': {
+    seoDescription:
+      'Telecom tower and site management with eight connected modules for resources, regulatory compliance and financial tracking.',
     title: 'Network Tower (Site) Management System',
     industry: 'Enterprise Solutions',
     image: '/images/marketing-img/mar-hero.webp',

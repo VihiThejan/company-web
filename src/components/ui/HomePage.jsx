@@ -96,7 +96,7 @@ const HomePage = () => {
               loop
               playsInline
               preload="auto"
-              poster="/images/home-img/home-about.webp"
+              poster="/images/home-img/home-hero-poster.webp"
               sx={{
                 width: '100%',
                 height: '100%',
@@ -146,8 +146,9 @@ const HomePage = () => {
                 maxWidth: '46ch',
               }}
             >
-              Building intelligent, scalable, and high-performing solutions that
-              redefine your digital success story.
+              A software company in Sri Lanka building intelligent, scalable
+              websites, apps and cloud systems that redefine your digital
+              success story.
             </Typography>
 
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: { xs: 4, md: 5 } }}>

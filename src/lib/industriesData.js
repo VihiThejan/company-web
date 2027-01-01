@@ -3,6 +3,8 @@
 const industriesData = [
   {
     slug: 'finance',
+    seoDescription:
+      'Secure, compliant software for banks, insurers and fintech firms in Sri Lanka: fintech platforms, payment gateway integration and regulatory data systems.',
     title: 'Finance Services',
     shortDescription:
       'We deliver secure, reliable, and compliant digital solutions tailored for the financial sector. Our services help financial institutions enhance operational efficiency while protecting sensitive data.',
@@ -31,6 +33,8 @@ const industriesData = [
 
   {
     slug: 'tourism',
+    seoDescription:
+      'Websites, booking and guest apps for hotels, tour operators and travel businesses in Sri Lanka that help them attract, engage and keep customers.',
     title: 'Tourism Services',
     shortDescription:
       'We build engaging and user-friendly digital solutions that elevate the travel and tourism experience. Our services help tourism businesses attract, engage, and retain customers.',
@@ -59,6 +63,8 @@ const industriesData = [
 
   {
     slug: 'government',
+    seoDescription:
+      'Scalable, secure software for efficient and transparent government services in Sri Lanka, built to meet regulatory and public sector requirements.',
     title: 'Government Services',
     shortDescription:
       'We provide scalable and secure digital solutions that support efficient and transparent government operations. Our services align with regulatory standards and public sector requirements.',

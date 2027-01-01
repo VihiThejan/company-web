@@ -40,7 +40,7 @@ const MissionVisionSection = () => {
           >
             <Box
               component="img"
-              src="/images/about-img/aboutVM.webp"
+              src="/images/about-img/aboutVM-1200.webp"
               alt="our team"
               sx={{
                 position: 'absolute',
