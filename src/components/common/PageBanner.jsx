@@ -277,6 +277,8 @@ export default function PageBanner({ kind }) {
         height: '100%',
         bgcolor: C.bg,
         overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
         '& svg': { width: '100%', height: '100%', display: 'block' },
         '@keyframes pbFlow': { to: { strokeDashoffset: -24 } },
         '@keyframes pbPulse': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.35 } },
@@ -294,7 +296,7 @@ export default function PageBanner({ kind }) {
         '@media (prefers-reduced-motion: reduce)': { '& *': { animation: 'none !important' } },
       }}
     >
-      <svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <Art />
       </svg>
     </Box>
