@@ -36,7 +36,7 @@ export default function DemoGallery({ limit, headingLevel = 'h2' }) {
               mb: 2,
             }}
           >
-            Areas of expertise, live
+            Areas of expertise
           </Typography>
           <Typography
             sx={{

@@ -33,6 +33,7 @@ const ScreenWall = () => (
       inset: 0,
       display: 'grid',
       gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+      alignItems: 'start',
       gap: { xs: 1.2, md: 2 },
       px: { xs: 1.2, md: 2 },
       background: brand.ink,
