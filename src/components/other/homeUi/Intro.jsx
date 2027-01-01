@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { Box, Button, Grid, Typography, useMediaQuery } from '@mui/material';
 
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
+import TranslateIcon from '@mui/icons-material/Translate';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import AppsIcon from '@mui/icons-material/Apps';
 import LanguageIcon from '@mui/icons-material/Language';
@@ -13,7 +13,7 @@ import { COMPANY_FACTS } from '@/lib/showcase';
 
 const stats = [
   { icon: <CalendarMonthIcon sx={{ fontSize: 28, color: brand.ink }} />, fact: COMPANY_FACTS[0] },
-  { icon: <PeopleAltIcon sx={{ fontSize: 32, color: brand.ink }} />, fact: COMPANY_FACTS[1] },
+  { icon: <TranslateIcon sx={{ fontSize: 30, color: brand.ink }} />, fact: COMPANY_FACTS[1] },
   { icon: <AppsIcon sx={{ fontSize: 30, color: brand.ink }} />, fact: COMPANY_FACTS[2] },
   { icon: <LanguageIcon sx={{ fontSize: 30, color: brand.ink }} />, fact: COMPANY_FACTS[3] },
 ];
@@ -150,7 +150,7 @@ const Intro = () => {
           maxWidth: '52ch',
         }}
       >
-        A team of five in Sri Lanka, building custom software, web and mobile
+        A Sri Lankan team building custom software, web and mobile
         apps and cloud systems since 2023. We build it, put it live and stay
         to support it.
       </Typography>

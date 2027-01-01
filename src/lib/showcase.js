@@ -6,7 +6,7 @@ export const SHOWCASE_URL = 'https://showcase.vihiitsolutions.com/';
 // Figures as of January 2027.
 export const COMPANY_FACTS = [
   { value: '2023', label: 'Started in Sri Lanka' },
-  { value: '5', label: 'People on the team' },
+  { value: '3', label: 'Languages across our products: English, Sinhala and Tamil' },
   { value: '6', label: 'Products of our own, 3 already public' },
   { value: '12', label: 'Live demo websites, one per industry' },
 ];
