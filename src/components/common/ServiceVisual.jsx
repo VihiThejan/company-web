@@ -459,6 +459,7 @@ const SEO = () => (
         <text x={590} y={162 + i * 100} textAnchor="end" fill={top ? C.white : C.mute} fontSize="26" fontWeight="800" fontFamily={SANS}>#{i + 1}</text>
       </g>
     ))}
+    <text x={610} y={445} textAnchor="end" fill={C.mute} fontSize="11" fontFamily={SANS}>Illustration</text>
     {[['Speed', 98], ['SEO', 100], ['Access', 96]].map(([k, v], i) => (
       <g key={k}>
         <circle cx={90 + i * 110} cy={440} r="22" fill="none" stroke={C.line} strokeWidth="5" />
