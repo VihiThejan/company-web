@@ -16,6 +16,7 @@ import TeamCard from '@/components/common/TeamCard';
 import HowWeWork from '@/components/other/aboutUi/HowWeWork';
 import MissionVisionSection from '@/components/other/aboutUi/MissionVisionSection';
 import TeamExperts from '@/components/other/aboutUi/TeamExperts';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function AboutUs() {
   return (
@@ -115,17 +116,7 @@ export default function AboutUs() {
           overflow: 'hidden',
         }}
       >
-        <Box
-          component="img"
-          src="/images/technology-img/tech-hero.webp"
-          alt="Team collaborating"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.7)',
-          }}
-        />
+        <ScreenMarquee />
       </Box>
       <Box sx={{ width: '100%' }}>
         <HowWeWork />

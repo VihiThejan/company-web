@@ -13,6 +13,7 @@ import Growth from '@/components/other/technologyUi/Growth';
 import { Grid } from '@mui/material';
 import ExpertiseCarousel from '@/components/other/homeUi/ExpertiseCarousel';
 import TeamCard from '@/components/common/TeamCard';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function Technologies() {
   const handleScrollToJobs = () => {
@@ -119,18 +120,7 @@ export default function Technologies() {
           overflow: 'hidden',
         }}
       >
-        <Box
-          component="img"
-          className="hover-image"
-          src="/images/technology-img/tech-hero-1248w.webp"
-          alt="Team collaborating"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.7)',
-          }}
-        />
+        <ScreenMarquee top={['unihub', 'recap', 'pinthera', 'clinic', 'finance']} bottom={['construction', 'realestate', 'education', 'government', 'auto']} />
       </Box>
       <Box className="hover-section" sx={{ pt: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 4 } }}>
         <TechnologyServices />

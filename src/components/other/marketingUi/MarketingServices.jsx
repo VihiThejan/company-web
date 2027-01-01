@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
+import ServiceVisual from '@/components/common/ServiceVisual';
 
 const services = [
   {
@@ -22,6 +23,7 @@ const services = [
       'High-quality, maintainable code'
     ],
     image: '/images/marketing-img/full-stack.webp',
+    visual: 'stack',
   },
   {
     title: 'Cloud Computing',
@@ -40,6 +42,7 @@ const services = [
       'High availability and reliability'
     ],
     image: '/images/marketing-img/cloud-computing.webp',
+    visual: 'cloud',
   },
   {
     title: 'Data Engineering & Business Intelligence',
@@ -58,6 +61,7 @@ const services = [
       'Optimized business performance'
     ],
     image: '/images/marketing-img/data-engineer.webp',
+    visual: 'pipeline',
   },
   {
     title: 'AI / ML & Data Science',
@@ -76,6 +80,7 @@ const services = [
       'Competitive advantage'
     ],
     image: '/images/marketing-img/ai-bi.webp',
+    visual: 'ai',
   },
 ];
 
@@ -152,6 +157,9 @@ export default function MarketingServices() {
                   boxShadow: 'none',
                 }}
               >
+                {service.visual ? (
+                  <ServiceVisual kind={service.visual} label={service.title} />
+                ) : (
                 <Box
                   component="img"
                   className="hover-image"
@@ -163,6 +171,7 @@ export default function MarketingServices() {
                     objectFit: 'cover',
                   }}
                 />
+                )}
               </Box>
 
               {/* Text Section */}

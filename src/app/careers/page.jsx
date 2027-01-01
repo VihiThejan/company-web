@@ -9,6 +9,7 @@ import HiringProcess from '@/components/other/careerUi/HiringProcess';
 import Vacancies from '@/components/other/careerUi/Vacancies';
 import CareerBenefits from '@/components/other/careerUi/CareerBenefits';
 import InternshipSection from '@/components/other/careerUi/InternshipSection';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function Careers() {
   const handleScrollToJobs = () => {
@@ -130,17 +131,7 @@ export default function Careers() {
           overflow: 'hidden',
         }}
       >
-        <Box
-          component="img"
-          src="/images/career-img/careerHero.webp"
-          alt="Team collaborating"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.7)',
-          }}
-        />
+        <ScreenMarquee top={['unihub', 'pinthera', 'recap', 'education', 'tourism']} bottom={['clinic', 'shop', 'finance', 'salon', 'construction']} />
       </Box>
 
       {/* Subsections */}

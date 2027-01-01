@@ -8,6 +8,7 @@ import CallToActionCards from '@/components/other/homeUi/CallToActionCards';
 import TeamCard from '@/components/common/TeamCard';
 import MarketingServices from '@/components/other/marketingUi/MarketingServices';
 import { motion } from 'framer-motion';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function Marketing() {
   return (
@@ -103,17 +104,7 @@ export default function Marketing() {
           overflow: 'hidden',
         }}
       >
-        <Box
-          component="img"
-          src="/images/marketing-img/mar-hero.webp"
-          alt="Marketing and Technology Team"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.8)',
-          }}
-        />
+        <ScreenMarquee top={['recap', 'shop', 'restaurant', 'fitness', 'unihub']} bottom={['finance', 'salon', 'tourism', 'pinthera', 'education']} />
       </Box>
 
       {/* Wave Divider */}

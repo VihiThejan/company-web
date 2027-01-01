@@ -8,6 +8,7 @@ import CallToActionCards from '@/components/other/homeUi/CallToActionCards';
 import TeamCard from '@/components/common/TeamCard';
 import { motion } from 'framer-motion';
 import theme from '@/theme/theme';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function Design() {
     return (
@@ -103,17 +104,7 @@ export default function Design() {
                     overflow: 'hidden',
                 }}
             >
-                <Box
-                    component="img"
-                    src="/images/design-img/portfoliomain.webp"
-                    alt="Design Team Collaborating"
-                    sx={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        filter: 'brightness(0.8)',
-                    }}
-                />
+                <ScreenMarquee top={['salon', 'tourism', 'restaurant', 'shop', 'pinthera']} bottom={['fitness', 'auto', 'clinic', 'realestate', 'government']} />
             </Box>
 
             {/* Wave Divider */}

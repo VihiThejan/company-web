@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Grid, Typography, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ServiceVisual from '@/components/common/ServiceVisual';
 
 const services = [
   {
@@ -23,6 +24,7 @@ const services = [
       'Faster time-to-market',
     ],
     image: '/images/technology-img/tech-services/custom-software.jpg',
+    visual: 'custom-software',
   },
   {
     title: 'Enterprise Cloud Architecture & Optimization',
@@ -42,6 +44,7 @@ const services = [
       'Enhanced scalability and reliability',
     ],
     image: '/images/technology-img/tech-services/cloud-optimization.avif',
+    visual: 'cloud',
   },
   {
     title: 'Data Engineering, Analytics & Business Intelligence',
@@ -61,6 +64,7 @@ const services = [
       'Enhanced operational efficiency',
     ],
     image: '/images/technology-img/tech-services/data-analytics.jfif',
+    visual: 'dashboard',
   },
   {
     title: 'AI & Machine Learning Integration',
@@ -80,6 +84,7 @@ const services = [
       'Competitive business advantage',
     ],
     image: '/images/technology-img/tech-services/ai-ml-integration.jpg',
+    visual: 'ai',
   },
 ];
 
@@ -126,6 +131,9 @@ export default function TechnologyServices() {
                   boxShadow: 'none',
                 }}
               >
+                {service.visual ? (
+                  <ServiceVisual kind={service.visual} label={service.title} />
+                ) : (
                 <Box
                   component="img"
                   className="hover-image"
@@ -137,6 +145,7 @@ export default function TechnologyServices() {
                     objectFit: 'cover',
                   }}
                 />
+                )}
               </Box>
 
               {/* Text Section */}

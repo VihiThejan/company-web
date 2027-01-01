@@ -20,6 +20,7 @@ import IndustriesWeServe from '@/components/other/industriesUi/IndustriesWeServe
 import OurExpertise from '@/components/other/industriesUi/OurExpertise';
 import DemoGallery from '@/components/other/homeUi/DemoGallery';
 import IndustryCTA from '@/components/common/IndustryCTA';
+import ScreenMarquee from '@/components/common/ScreenMarquee';
 
 export default function Industries() {
   const handleScrollToJobs = () => {
@@ -124,17 +125,7 @@ export default function Industries() {
           overflow: 'hidden',
         }}
       >
-        <Box
-          component="img"
-          src="/images/technology-img/tech-hero.webp"
-          alt="Team collaborating"
-          sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.7)',
-          }}
-        />
+        <ScreenMarquee top={['tourism', 'finance', 'government', 'clinic', 'education', 'realestate']} bottom={['restaurant', 'shop', 'salon', 'construction', 'auto', 'fitness']} />
       </Box>
       <Box>
         <IndustriesWeServe />

@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
+import ServiceVisual from '@/components/common/ServiceVisual';
 
 const services = [
     {
@@ -21,6 +22,7 @@ const services = [
             'Faster time-to-market'
         ],
         image: '/images/qapage-img/test-automation.webp',
+        visual: 'test-runner',
     },
     {
         title: 'Manual & Functional Testing',
@@ -38,6 +40,7 @@ const services = [
             'High customer satisfaction'
         ],
         image: '/images/qapage-img/manual-functional.webp',
+        visual: 'checklist',
     },
     {
         title: 'Performance & Load Testing',
@@ -55,6 +58,7 @@ const services = [
             'Reliable system behavior'
         ],
         image: '/images/qapage-img/performance-load.webp',
+        visual: 'load',
     },
     {
         title: 'Security & Penetration Testing',
@@ -72,6 +76,7 @@ const services = [
             'Stronger application protection'
         ],
         image: '/images/qapage-img/security-pen.webp',
+        visual: 'security',
     },
 ];
 
@@ -148,6 +153,9 @@ export default function QAServices() {
                                     boxShadow: 'none',
                                 }}
                             >
+                                {service.visual ? (
+                                  <ServiceVisual kind={service.visual} label={service.title} />
+                                ) : (
                                 <Box
                                     component="img"
                                     className="hover-image"
@@ -159,6 +167,7 @@ export default function QAServices() {
                                         objectFit: 'cover',
                                     }}
                                 />
+                                )}
                             </Box>
 
                             {/* Text Section */}

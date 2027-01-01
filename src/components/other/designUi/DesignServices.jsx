@@ -3,6 +3,7 @@
 import React from 'react';
 import { Box, Grid, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
+import ServiceVisual from '@/components/common/ServiceVisual';
 
 const services = [
     {
@@ -22,6 +23,7 @@ const services = [
             'Higher customer satisfaction'
         ],
         image: '/images/design-img/ui-ux-design.webp',
+        visual: 'wireframe-to-ui',
     },
     {
         title: 'Brand Identity',
@@ -40,6 +42,7 @@ const services = [
             'Increased customer trust'
         ],
         image: '/images/design-img/brand-identity.avif',
+        visual: 'brand',
     },
     {
         title: 'Web & Mobile Design',
@@ -58,6 +61,7 @@ const services = [
             'Consistent look across platforms'
         ],
         image: '/images/design-img/web-mobile-design.webp',
+        visual: 'devices',
     },
     {
         title: 'Prototyping & Wireframing',
@@ -76,6 +80,7 @@ const services = [
             'Reduced rework and cost'
         ],
         image: '/images/design-img/prototyping.webp',
+        visual: 'flow',
     },
 ];
 
@@ -152,6 +157,9 @@ export default function DesignServices() {
                                     boxShadow: 'none',
                                 }}
                             >
+                                {service.visual ? (
+                                  <ServiceVisual kind={service.visual} label={service.title} />
+                                ) : (
                                 <Box
                                     component="img"
                                     className="hover-image"
@@ -163,6 +171,7 @@ export default function DesignServices() {
                                         objectFit: 'cover',
                                     }}
                                 />
+                                )}
                             </Box>
 
                             {/* Text Section */}

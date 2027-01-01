@@ -1,32 +1,19 @@
 import { Box, Typography, Grid } from '@mui/material';
 import React from 'react';
+import { COMPANY_FACTS } from '@/lib/showcase';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import WorkIcon from '@mui/icons-material/Work';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 
-const stats = [
-  {
-    icon: <WorkIcon sx={{ fontSize: 32, color: '#222' }} />,
-    value: '50+',
-    label: 'We deliver great work always',
-  },
-  {
-    icon: <WorkspacePremiumIcon sx={{ fontSize: 32, color: '#222' }} />,
-    value: '2+',
-    label: 'Experience you can count on',
-  },
-  {
-    icon: <EmojiEventsIcon sx={{ fontSize: 32, color: '#222' }} />,
-    value: '32+',
-    label: 'Revenue Increase',
-  },
-  {
-    icon: <PeopleAltIcon sx={{ fontSize: 32, color: '#222' }} />,
-    value: '50+',
-    label: 'We have happy Clients worldwide',
-  },
+const icons = [
+  <WorkIcon key="a" sx={{ fontSize: 32, color: '#222' }} />,
+  <WorkspacePremiumIcon key="b" sx={{ fontSize: 32, color: '#222' }} />,
+  <EmojiEventsIcon key="c" sx={{ fontSize: 32, color: '#222' }} />,
+  <PeopleAltIcon key="d" sx={{ fontSize: 32, color: '#222' }} />,
 ];
+// Real figures only; they live in src/lib/showcase.js.
+const stats = COMPANY_FACTS.map((fact, i) => ({ icon: icons[i], value: fact.value, label: fact.label }));
 
 const Growth = () => {
   return (
