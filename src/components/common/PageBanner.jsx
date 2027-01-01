@@ -275,7 +275,10 @@ export default function PageBanner({ kind }) {
       aria-label={label}
       sx={{
         width: '100%',
-        height: '100%',
+        // Phones and small tablets: the banner keeps its own shape, so the
+        // drawing fills it. Larger screens: it fills the page's banner area.
+        height: { xs: 'auto', md: '100%' },
+        aspectRatio: { xs: '16 / 5', md: 'auto' },
         bgcolor: C.bg,
         overflow: 'hidden',
         display: 'flex',

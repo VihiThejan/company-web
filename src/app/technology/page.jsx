@@ -111,8 +111,8 @@ export default function Technologies() {
           position: 'relative',
           width: '100%',
           height: {
-            xs: '220px', // phones
-            sm: '280px', // small tablets
+            xs: 'auto', // phones
+            sm: 'auto', // small tablets
             md: '380px', // tablets landscape
             lg: '450px', // desktops
             xl: '520px', // large monitors

@@ -96,8 +96,8 @@ export default function Marketing() {
           position: 'relative',
           width: '100%',
           height: {
-            xs: '250px',
-            sm: '350px',
+            xs: 'auto',
+            sm: 'auto',
             md: '450px',
             lg: '550px',
           },
