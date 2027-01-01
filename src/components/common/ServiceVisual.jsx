@@ -437,6 +437,125 @@ const Security = () => (
   </>
 );
 
+
+/* ---------- Marketing ---------- */
+
+const SEO = () => (
+  <>
+    <rect x={30} y={40} width={580} height={48} rx="24" fill={C.white} />
+    <circle cx={62} cy={64} r="9" fill="none" stroke="#5E5E5E" strokeWidth="2.5" />
+    <line x1={69} y1={71} x2={76} y2={78} stroke="#5E5E5E" strokeWidth="2.5" />
+    <text x={90} y={70} fill={C.bg} fontSize="16" fontFamily={SANS}>best rice and curry near Colombo</text>
+    {[
+      ['restaurant.vihiitsolutions.com', 'Twelve Curries · Rice and curry, built your way', 'Our demo site · fast, mobile-first, search-ready', true],
+      ['another result', 'Food delivery in Colombo', 'A slower page further down', false],
+      ['another result', 'Restaurants list', 'An older page with no mobile layout', false],
+    ].map(([url, t, d, top], i) => (
+      <g key={i} className="sv-fade" style={{ animationDelay: `${i * 200}ms` }}>
+        <rect x={30} y={112 + i * 100} width={580} height={88} rx="12" fill={top ? C.panel2 : C.panel} stroke={top ? C.white : C.line} />
+        <text x={50} y={138 + i * 100} fill={top ? C.ok : C.mute} fontSize="12" fontFamily={MONO}>{url}</text>
+        <text x={50} y={162 + i * 100} fill={top ? C.white : C.soft} fontSize="17" fontWeight="700" fontFamily={SANS}>{t}</text>
+        <text x={50} y={184 + i * 100} fill={C.mute} fontSize="12" fontFamily={SANS}>{d}</text>
+        <text x={590} y={162 + i * 100} textAnchor="end" fill={top ? C.white : C.mute} fontSize="26" fontWeight="800" fontFamily={SANS}>#{i + 1}</text>
+      </g>
+    ))}
+    {[['Speed', 98], ['SEO', 100], ['Access', 96]].map(([k, v], i) => (
+      <g key={k}>
+        <circle cx={90 + i * 110} cy={440} r="22" fill="none" stroke={C.line} strokeWidth="5" />
+        <circle cx={90 + i * 110} cy={440} r="22" fill="none" stroke={C.ok} strokeWidth="5" strokeDasharray={`${(v / 100) * 138} 138`} transform={`rotate(-90 ${90 + i * 110} 440)`} />
+        <text x={90 + i * 110} y={445} textAnchor="middle" fill={C.white} fontSize="13" fontWeight="700" fontFamily={SANS}>{v}</text>
+        <text x={120 + i * 110} y={445} fill={C.soft} fontSize="11" fontFamily={SANS}>{k}</text>
+      </g>
+    ))}
+  </>
+);
+
+const Social = () => {
+  const posts = [
+    { x: 40, y: 90, r: -6, bg: '#D94B2B', title: 'Avurudu', sub: 'offer week', dark: false },
+    { x: 230, y: 60, r: 0, bg: C.white, title: 'New menu', sub: 'this Friday', dark: true },
+    { x: 420, y: 90, r: 6, bg: '#1F6F4A', title: 'Book a', sub: 'free visit', dark: false },
+  ];
+  return (
+    <>
+      {posts.map((p, i) => (
+        <g key={i} transform={`rotate(${p.r} ${p.x + 90} ${p.y + 150})`} className="sv-float" style={{ animationDelay: `${i * 400}ms` }}>
+          <rect x={p.x} y={p.y} width={180} height={300} rx="16" fill={C.panel} stroke={C.line} />
+          <circle cx={p.x + 22} cy={p.y + 22} r="9" fill={C.line} />
+          <rect x={p.x + 38} y={p.y + 17} width={70} height={9} rx="4" fill={C.line} />
+          <rect x={p.x + 10} y={p.y + 42} width={160} height={170} rx="10" fill={p.bg} />
+          <text x={p.x + 24} y={p.y + 110} fill={p.dark ? C.bg : C.white} fontSize="26" fontWeight="800" fontFamily={SANS}>{p.title}</text>
+          <text x={p.x + 24} y={p.y + 140} fill={p.dark ? '#444' : 'rgba(255,255,255,0.85)'} fontSize="15" fontFamily={SANS}>{p.sub}</text>
+          <text x={p.x + 14} y={p.y + 240} fill={C.white} fontSize="16" fontFamily={SANS}>♥   ✉   ↗</text>
+          <rect x={p.x + 14} y={p.y + 256} width={120} height={8} rx="4" fill={C.line} />
+          <rect x={p.x + 14} y={p.y + 272} width={90} height={8} rx="4" fill={C.panel2} />
+        </g>
+      ))}
+      <rect x={150} y={410} width={340} height={44} rx="22" fill={C.panel2} stroke={C.line} />
+      {['Mon', 'Wed', 'Fri', 'Sun'].map((d, i) => (
+        <g key={d}>
+          <circle cx={190 + i * 85} cy={432} r="6" fill={i < 3 ? C.ok : C.mute} />
+          <text x={202 + i * 85} y={437} fill={C.soft} fontSize="12" fontFamily={SANS}>{d}</text>
+        </g>
+      ))}
+    </>
+  );
+};
+
+const Video = () => (
+  <>
+    <rect x={30} y={30} width={580} height={300} rx="14" fill={C.panel} stroke={C.line} />
+    <Shot href="/images/products/code-recap-card-month.webp" x={235} y={44} w={170} h={272} r={10} id="vd-a" />
+    <circle cx={320} cy={180} r="30" fill="rgba(0,0,0,0.55)" stroke={C.white} strokeWidth="2" />
+    <polygon points="311,165 311,195 337,180" fill={C.white} />
+    <text x={50} y={60} fill={C.soft} fontSize="12" fontFamily={MONO}>code-recap-promo.mp4 · 0:37</text>
+    <text x={590} y={60} textAnchor="end" fill={C.mute} fontSize="12" fontFamily={MONO}>9:16 · 16:9 · 1:1</text>
+    <rect x={30} y={350} width={580} height={110} rx="14" fill={C.panel} stroke={C.line} />
+    {[
+      ['Video', 370, [[50, 140, C.white], [194, 160, C.soft], [358, 120, C.white], [482, 110, C.soft]]],
+      ['Text', 400, [[90, 90, C.mute], [300, 120, C.mute]]],
+      ['Music', 430, [[50, 542, '#2A4A38']]],
+    ].map(([label, y, clips]) => (
+      <g key={label}>
+        {clips.map(([x, w, c], i) => (
+          <rect key={i} x={x} y={y} width={w} height={20} rx="5" fill={c} opacity={c === C.white ? 0.9 : 1} />
+        ))}
+      </g>
+    ))}
+    <line x1={300} y1={358} x2={300} y2={452} stroke={C.ok} strokeWidth="2" className="sv-scan-x" />
+  </>
+);
+
+const Ads = () => (
+  <Win x={30} y={40} w={580} h={400} title="campaign report · last 30 days">
+    {[
+      ['Reach', '48,200'],
+      ['Clicks', '2,930'],
+      ['Enquiries', '184'],
+      ['Cost per enquiry', 'Rs 410'],
+    ].map(([k, v], i) => (
+      <g key={k}>
+        <rect x={50 + i * 138} y={70} width={126} height={76} rx="10" fill={C.panel2} />
+        <text x={62 + i * 138} y={94} fill={C.soft} fontSize="11" fontFamily={SANS}>{k}</text>
+        <text x={62 + i * 138} y={126} fill={C.white} fontSize="21" fontWeight="800" fontFamily={SANS}>{v}</text>
+      </g>
+    ))}
+    <text x={50} y={180} fill={C.soft} fontSize="12" fontFamily={SANS}>From ad to enquiry</text>
+    {[
+      ['Saw the ad', 520],
+      ['Clicked', 360],
+      ['Visited the landing page', 280],
+      ['Sent an enquiry', 150],
+    ].map(([k, w], i) => (
+      <g key={k}>
+        <rect x={50} y={196 + i * 46} width={w} height={34} rx="8" fill={i === 3 ? C.white : C.panel2} className="sv-grow-x" style={{ animationDelay: `${i * 120}ms` }} />
+        <text x={64} y={218 + i * 46} fill={i === 3 ? C.bg : C.white} fontSize="13" fontWeight="600" fontFamily={SANS}>{k}</text>
+      </g>
+    ))}
+    <text x={586} y={420} textAnchor="end" fill={C.mute} fontSize="11" fontFamily={SANS}>Sample figures</text>
+  </Win>
+);
+
 const VISUALS = {
   'custom-software': CustomSoftware,
   cloud: Cloud,
@@ -452,6 +571,10 @@ const VISUALS = {
   checklist: Checklist,
   load: Load,
   security: Security,
+  seo: SEO,
+  social: Social,
+  video: Video,
+  ads: Ads,
 };
 
 export default function ServiceVisual({ kind, label }) {
@@ -482,6 +605,10 @@ export default function ServiceVisual({ kind, label }) {
         '& .sv-fade': { animation: 'svFade 0.6s ease both' },
         '& .sv-scan': { animation: 'svScan 3s ease-in-out infinite alternate' },
         '& .sv-draw': { strokeDasharray: 700, animation: 'svDraw 1.8s ease both' },
+        '@keyframes svScanX': { from: { transform: 'translateX(-250px)' }, to: { transform: 'translateX(290px)' } },
+        '@keyframes svGrowX': { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+        '& .sv-scan-x': { animation: 'svScanX 6s linear infinite' },
+        '& .sv-grow-x': { transformBox: 'fill-box', transformOrigin: 'left', animation: 'svGrowX 1s cubic-bezier(0.22,1,0.36,1) both' },
         '@media (prefers-reduced-motion: reduce)': { '& *': { animation: 'none !important' } },
       }}
     >

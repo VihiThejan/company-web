@@ -7,80 +7,76 @@ import ServiceVisual from '@/components/common/ServiceVisual';
 
 const services = [
   {
-    title: 'Full Stack Development',
-    description: 'We build scalable, secure, and high-performance applications using modern frontend and backend technologies. Our full stack solutions deliver seamless user experiences and robust system architecture.',
+    title: 'SEO & Website Performance',
+    description: 'Help customers find you on Google. We fix the technical side of your site, write pages around what people actually search for, and make every page fast on a phone.',
     highlightTitle: 'Key highlights',
     highlights: [
-      'Frontend: React, Angular, Vue',
-      'Backend: Node.js, Java, Python, .NET',
-      'RESTful & GraphQL APIs',
-      'Database design and integration'
+      'Keyword research and on-page SEO',
+      'Technical SEO: speed, sitemaps and structured data',
+      'Google Search Console and Business Profile setup',
+      'Local search for Sri Lankan businesses'
     ],
     footerTitle: 'Value delivered',
     footerItems: [
-      'End-to-end development',
-      'Scalable architecture',
-      'High-quality, maintainable code'
+      'More visitors from search',
+      'Faster pages that keep people',
+      'A site Google can read'
     ],
-    image: '/images/marketing-img/full-stack.webp',
-    visual: 'stack',
+    visual: 'seo',
   },
   {
-    title: 'Cloud Computing',
-    description: 'Leverage the power of the cloud to improve scalability, security, and operational efficiency. We design and manage cloud solutions tailored to your business needs.',
+    title: 'Social Media Content',
+    description: 'Posts people stop scrolling for. We plan, design and schedule content for Facebook, Instagram, LinkedIn and TikTok that matches your brand and brings people back to your site.',
     highlightTitle: 'What we offer',
     highlights: [
-      'Cloud migration and deployment',
-      'Infrastructure design and optimization',
-      'AWS, Azure, and Google Cloud services',
-      'DevOps and CI/CD integration'
+      'Monthly content plans and calendars',
+      'Post, carousel and story design',
+      'Captions in English, Sinhala and Tamil',
+      'Festive and campaign creatives'
     ],
     footerTitle: 'Benefits',
     footerItems: [
-      'Improved scalability',
-      'Reduced infrastructure costs',
-      'High availability and reliability'
+      'A consistent brand voice',
+      'More reach and engagement',
+      'Content ready before the date'
     ],
-    image: '/images/marketing-img/cloud-computing.webp',
-    visual: 'cloud',
+    visual: 'social',
   },
   {
-    title: 'Data Engineering & Business Intelligence',
-    description: 'Transform raw data into actionable insights with our data engineering and BI solutions. We help organizations make data-driven decisions with confidence.',
+    title: 'Video & Motion',
+    description: 'Short videos that explain what you do in seconds. We make promo videos, product demos and reels, like the launch video for our own Code Recap 2026.',
     highlightTitle: 'Our services include',
     highlights: [
-      'Data pipeline and ETL development',
-      'Data warehousing solutions',
-      'BI dashboards and reporting',
-      'Tools: Power BI, Tableau, SQL'
+      'Product and app promo videos',
+      'Screen-recorded demos and walkthroughs',
+      'Reels and shorts for social media',
+      'Motion graphics, music and voice-over'
     ],
     footerTitle: 'Outcome',
     footerItems: [
-      'Accurate, real-time insights',
-      'Improved decision-making',
-      'Optimized business performance'
+      'Clear, shareable stories',
+      'Videos sized for every platform',
+      'A product people understand fast'
     ],
-    image: '/images/marketing-img/data-engineer.webp',
-    visual: 'pipeline',
+    visual: 'video',
   },
   {
-    title: 'AI / ML & Data Science',
-    description: 'Unlock the value of your data with intelligent AI and machine learning solutions. We develop models that drive automation, prediction, and innovation.',
+    title: 'Digital Ads & Analytics',
+    description: 'Spend your ad budget where it works. We set up and run Google and Meta ad campaigns, track every enquiry and sale, and report the results in plain numbers.',
     highlightTitle: 'Our capabilities',
     highlights: [
-      'Predictive analytics and forecasting',
-      'Machine learning model development',
-      'Natural Language Processing (NLP)',
-      'Computer vision and automation'
+      'Google Ads and Meta (Facebook, Instagram) ads',
+      'Google Analytics and conversion tracking',
+      'Landing pages built for each campaign',
+      'Monthly reports you can act on'
     ],
     footerTitle: 'Results',
     footerItems: [
-      'Smarter business processes',
-      'Data-driven innovation',
-      'Competitive advantage'
+      'Lower cost per enquiry',
+      'Clear return on ad spend',
+      'Decisions based on data'
     ],
-    image: '/images/marketing-img/ai-bi.webp',
-    visual: 'ai',
+    visual: 'ads',
   },
 ];
 

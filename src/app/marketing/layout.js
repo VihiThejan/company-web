@@ -1,9 +1,9 @@
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: "Full-Stack, Cloud, Data & AI Services",
+  title: "Digital Marketing: SEO, Social Media, Video & Ads",
   description:
-    "Full-stack development, cloud computing, data engineering, business intelligence and AI/ML services that help brands scale in a digital-first world.",
+    "SEO, social media content, promo videos, and Google and Meta ads with clear reporting, from the team that builds your website.",
   path: '/marketing',
 });
 

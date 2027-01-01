@@ -64,8 +64,8 @@ export default function Marketing() {
               letterSpacing: '-0.02em',
             }}
           >
-            Empowering Your Business with <br />
-            <Box component="span" sx={{ color: theme.palette.primary.main }}>Next-Gen</Box> Technology
+            Marketing that brings <br />
+            <Box component="span" sx={{ color: theme.palette.primary.main }}>the right people</Box> to you
           </Typography>
 
           <Typography
@@ -84,8 +84,8 @@ export default function Marketing() {
               mx: 'auto',
             }}
           >
-            We combine intelligent strategy, cutting-edge technology, and powerful engineering
-            to help brands scale, innovate, and dominate in a digital-first world.
+            SEO, social media, video and ads, made by the same team that builds your website,
+            so every campaign lands on a page that works.
           </Typography>
         </motion.div>
       </Box>
